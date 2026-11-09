@@ -1,5 +1,3 @@
-# Cẩm nang kiến thức cho Leader – SPHEREx Sky Viewer
-
 Leader không cần giỏi nhất mọi mảng. Leader cần hiểu đủ sâu để nhận ra khi ai đó sai, chia việc đúng và trả lời giám khảo. Tài liệu này gom mọi kiến thức nền mà cả 6 người cần, theo thứ tự nên đọc.
 
 ## Cách dùng tài liệu này
