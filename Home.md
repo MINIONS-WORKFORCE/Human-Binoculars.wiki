@@ -96,4 +96,4 @@ Thạch → Duy Hoàng → Đông → Khôi → Hữu Hoàng → Nguyên → Th�
 - [Aladin Lite v3](https://cds-astro.github.io/aladin-lite)
 - [Space Apps – Judging & Awards Guide](https://www.spaceappschallenge.org/resources/judging-awards-guide)
 
-Danh sách đầy đủ ở trang [[Nguồn tham khảo|Nguon-tham-khao]].
+Danh sách đầy đủ ở trang [[Nguồn tham khảo|References]].
