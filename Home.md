@@ -38,12 +38,12 @@ Một **trang web công khai**: người dùng nhập toạ độ trên bầu tr
 
 | Người | Vai trò chính | Trang kiến thức | Đỡ cho |
 |---|---|---|---|
-| **Thạch** | Frontend B, UI/UX, điều phối (Aladin, biểu đồ, slide, video) | [[Vai-tro-Thach]] | Nguyên, Duy Hoàng |
-| **Duy Hoàng** | Frontend A, DevOps, kiểm thử | [[Vai-tro-Duy-Hoang]] | Thạch, Đông |
-| **Đông** | Backend API, cache | [[Vai-tro-Dong]] | Duy Hoàng, Khôi |
-| **Khôi** | Dữ liệu IRSA, SQLite, bộ dữ liệu mẫu (fixture) | [[Vai-tro-Khoi]] | Đông, Hữu Hoàng |
-| **Hữu Hoàng** | Xử lý ảnh (căn ảnh, cắt, chuẩn hoá) | [[Vai-tro-Huu-Hoang]] | Khôi, Nguyên |
-| **Nguyên** | Khoa học: quang phổ, đường cong ánh sáng, kiểm chứng | [[Vai-tro-Nguyen]] | Hữu Hoàng, Thạch |
+| **Thạch** | Frontend B, UI/UX, điều phối (Aladin, biểu đồ, slide, video) | [[Vai-tro-Thach|The domain knowledge for each role!]] | Nguyên, Duy Hoàng |
+| **Duy Hoàng** | Frontend A, DevOps, kiểm thử | [[Vai-tro-Duy-Hoang|The domain knowledge for each role!]] | Thạch, Đông |
+| **Đông** | Backend API, cache | [[Vai-tro-Dong|The domain knowledge for each role!]] | Duy Hoàng, Khôi |
+| **Khôi** | Dữ liệu IRSA, SQLite, bộ dữ liệu mẫu (fixture) | [[Vai-tro-Khoi|The domain knowledge for each role!]] | Đông, Hữu Hoàng |
+| **Hữu Hoàng** | Xử lý ảnh (căn ảnh, cắt, chuẩn hoá) | [[Vai-tro-Huu-Hoang|The domain knowledge for each role!]] | Khôi, Nguyên |
+| **Nguyên** | Khoa học: quang phổ, đường cong ánh sáng, kiểm chứng | [[Vai-tro-Nguyen|The domain knowledge for each role!]] | Hữu Hoàng, Thạch |
 
 ```
 Thạch → Duy Hoàng → Đông → Khôi → Hữu Hoàng → Nguyên → Thạch
