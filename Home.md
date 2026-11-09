@@ -38,7 +38,7 @@ Một **trang web công khai**: người dùng nhập toạ độ trên bầu tr
 
 | Người | Vai trò chính | Trang kiến thức | Đỡ cho |
 |---|---|---|---|
-| **Thạch** | Frontend B, UI/UX, điều phối (Aladin, biểu đồ, slide, video) | [[The domain knowledge for each role!]] | Nguyên, Duy Hoàng |
+| **Thạch** | Frontend B, UI/UX, điều phối (Aladin, biểu đồ, slide, video) | [[Vai trò Thạch|The domain knowledge for each role!]] | Nguyên, Duy Hoàng |
 | **Duy Hoàng** | Frontend A, DevOps, kiểm thử | [[The domain knowledge for each role!]] | Thạch, Đông |
 | **Đông** | Backend API, cache | [[The domain knowledge for each role!]] | Duy Hoàng, Khôi |
 | **Khôi** | Dữ liệu IRSA, SQLite, bộ dữ liệu mẫu (fixture) | [[The domain knowledge for each role!]] | Đông, Hữu Hoàng |
