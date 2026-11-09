@@ -7,17 +7,17 @@
 **📘 Kiến thức chung**
 - [[Cẩm nang Leader|Cẩm nang kiến thức cho Leader – SPHEREx Sky Viewer 🕵🏻‍♂️]]
 - [[Hợp đồng chung & API|Hop-dong-chung]]
-- [[Nguồn tham khảo|Nguon-tham-khao]]
+- [[Nguồn tham khảo|References]]
 
 ---
 
 **👥 Theo vai trò**
-- [[🛰️ Khôi – Dữ liệu IRSA|Vai-tro-Khoi]]
-- [[🖼️ Hữu Hoàng – Xử lý ảnh|Vai-tro-Huu-Hoang]]
-- [[🔭 Nguyên – Khoa học|Vai-tro-Nguyen]]
-- [[⚙️ Đông – Backend API|Vai-tro-Dong]]
-- [[🧪 Duy Hoàng – Frontend A|Vai-tro-Duy-Hoang]]
-- [[🎨 Thạch – Frontend B & UI/UX|Vai-tro-Thach]]
+- [[🛰️ Khôi – Dữ liệu IRSA|The domain knowledge for each role!]]
+- [[🖼️ Hữu Hoàng – Xử lý ảnh|The domain knowledge for each role!]]
+- [[🔭 Nguyên – Khoa học|The domain knowledge for each role!]]
+- [[⚙️ Đông – Backend API|The domain knowledge for each role!]]
+- [[🧪 Duy Hoàng – Frontend A|The domain knowledge for each role!]]
+- [[🎨 Thạch – Frontend B & UI/UX|The domain knowledge for each role!]]
 
 ---
 
