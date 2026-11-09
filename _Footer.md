@@ -25,15 +25,7 @@ Còn ô nào chưa tick được thì đó là phần kiến thức bạn cần 
 
 ### 🧭 Đi tới trang khác
 
-**Chung:** [[Trang chủ|Home]] · [[Cẩm nang Leader|Cam-nang-Leader]] · [[Hợp đồng chung & API|Hop-dong-chung]] · [[Nguồn tham khảo|Nguon-tham-khao]]
-
-**Theo vai trò:**
-[[🛰️ Khôi – Dữ liệu IRSA|Vai-tro-Khoi]] ·
-[[🖼️ Hữu Hoàng – Xử lý ảnh|Vai-tro-Huu-Hoang]] ·
-[[🔭 Nguyên – Khoa học|Vai-tro-Nguyen]] ·
-[[⚙️ Đông – Backend API|Vai-tro-Dong]] ·
-[[🧪 Duy Hoàng – Frontend A & DevOps|Vai-tro-Duy-Hoang]] ·
-[[🎨 Thạch – Frontend B & UI/UX|Vai-tro-Thach]]
+**Chung:** [[Trang chủ|Home]] · [[Cẩm nang Leader|Cẩm nang kiến thức cho Leader – SPHEREx Sky Viewer 🕵🏻‍♂️]] · [[Hợp đồng chung & API|The API contract]] · [[Nguồn tham khảo|References]]
 
 **Vòng dự phòng:** Thạch → Duy Hoàng → Đông → Khôi → Hữu Hoàng → Nguyên → Thạch. Mỗi người đọc trang của mình và **hai người đứng cạnh** trong vòng.
 
