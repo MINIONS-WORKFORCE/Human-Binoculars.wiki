@@ -5,7 +5,7 @@
 ---
 
 **📘 Kiến thức chung**
-- [[Cẩm nang Leader|Cam-nang-Leader]]
+- [[Cẩm nang Leader|Cẩm nang kiến thức cho Leader – SPHEREx Sky Viewer 🕵🏻‍♂️]]
 - [[Hợp đồng chung & API|Hop-dong-chung]]
 - [[Nguồn tham khảo|Nguon-tham-khao]]
 
