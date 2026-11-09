@@ -38,12 +38,12 @@ Một **trang web công khai**: người dùng nhập toạ độ trên bầu tr
 
 | Người | Vai trò chính | Trang kiến thức | Đỡ cho |
 |---|---|---|---|
-| **Thạch** | Frontend B, UI/UX, điều phối (Aladin, biểu đồ, slide, video) | [Vai trò Thạch](https://github.com/MINIONS-WORKFORCE/Human-Binoculars/wiki/The-domain-knowledge-for-each-role!-%F0%9F%8D%A5)] | Nguyên, Duy Hoàng |
-| **Duy Hoàng** | Frontend A, DevOps, kiểm thử | [[The domain knowledge for each role!]] | Thạch, Đông |
-| **Đông** | Backend API, cache | [[The domain knowledge for each role!]] | Duy Hoàng, Khôi |
-| **Khôi** | Dữ liệu IRSA, SQLite, bộ dữ liệu mẫu (fixture) | [[The domain knowledge for each role!]] | Đông, Hữu Hoàng |
-| **Hữu Hoàng** | Xử lý ảnh (căn ảnh, cắt, chuẩn hoá) | [[The domain knowledge for each role!]] | Khôi, Nguyên |
-| **Nguyên** | Khoa học: quang phổ, đường cong ánh sáng, kiểm chứng | [[The domain knowledge for each role!]] | Hữu Hoàng, Thạch |
+| **Thạch** | Frontend B, UI/UX, điều phối (Aladin, biểu đồ, slide, video) | [Vai trò Thạch](https://github.com/MINIONS-WORKFORCE/Human-Binoculars/wiki/The-domain-knowledge-for-each-role!-%F0%9F%8D%A5) | Nguyên, Duy Hoàng |
+| **Duy Hoàng** | Frontend A, DevOps, kiểm thử | [Vai trò Duy Hoàng](https://github.com/MINIONS-WORKFORCE/Human-Binoculars/wiki/The-domain-knowledge-for-each-role!-%F0%9F%8D%A5) | Thạch, Đông |
+| **Đông** | Backend API, cache | [Vai trò Đông](https://github.com/MINIONS-WORKFORCE/Human-Binoculars/wiki/The-domain-knowledge-for-each-role!-%F0%9F%8D%A5) | Duy Hoàng, Khôi |
+| **Khôi** | Dữ liệu IRSA, SQLite, bộ dữ liệu mẫu (fixture) | [Vai trò Khôi](https://github.com/MINIONS-WORKFORCE/Human-Binoculars/wiki/The-domain-knowledge-for-each-role!-%F0%9F%8D%A5) | Đông, Hữu Hoàng |
+| **Hữu Hoàng** | Xử lý ảnh (căn ảnh, cắt, chuẩn hoá) | [Vai trò Hữu Hoàng](https://github.com/MINIONS-WORKFORCE/Human-Binoculars/wiki/The-domain-knowledge-for-each-role!-%F0%9F%8D%A5) | Khôi, Nguyên |
+| **Nguyên** | Khoa học: quang phổ, đường cong ánh sáng, kiểm chứng | [Vai trò Nguyên](https://github.com/MINIONS-WORKFORCE/Human-Binoculars/wiki/The-domain-knowledge-for-each-role!-%F0%9F%8D%A5) | Hữu Hoàng, Thạch |
 
 ```
 Thạch → Duy Hoàng → Đông → Khôi → Hữu Hoàng → Nguyên → Thạch
