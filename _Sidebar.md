@@ -8,6 +8,7 @@
 - [[Cẩm nang Leader|Cẩm nang kiến thức cho Leader – SPHEREx Sky Viewer 🕵🏻‍♂️]]
 - [[Hợp đồng chung & API|The API contract]]
 - [[Nguồn tham khảo|References]]
+- [[System Requirement|System Requirement Specific Of The SphereX website]]
 
 ---
 
