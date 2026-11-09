@@ -27,7 +27,7 @@ Một **trang web công khai**: người dùng nhập toạ độ trên bầu tr
 ## 📚 Lộ trình đọc
 
 1. **Mọi người:** đọc [[Cẩm nang Leader|Cẩm nang kiến thức cho Leader – SPHEREx Sky Viewer 🕵🏻‍♂️]] phần 1–4. Đây là kiến thức nền về SPHEREx, ảnh FITS, toạ độ và chuyển động riêng.
-2. **Mọi người:** đọc [[Hợp đồng chung & API|Hop-dong-chung]]. Đây là quy ước đơn vị, các endpoint và JSON mẫu. **Không ai được tự đổi trang này** khi chưa thảo luận.
+2. **Mọi người:** đọc [[Hợp đồng chung & API|The API contract]]. Đây là quy ước đơn vị, các endpoint và JSON mẫu. **Không ai được tự đổi trang này** khi chưa thảo luận.
 3. **Trang vai trò của bạn:** đọc hết các mục 🟥 bắt buộc, sau đó đến 🟨 nên biết.
 4. **Trang của hai người đứng cạnh bạn:** đọc ít nhất mục 🟥, để thay được họ khi cần.
 5. Làm **bài luyện** ở cuối trang vai trò của bạn, rồi đánh dấu vào danh sách tự kiểm tra ở cuối mỗi trang.
