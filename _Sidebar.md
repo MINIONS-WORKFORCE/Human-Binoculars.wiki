@@ -6,7 +6,7 @@
 
 **📘 Kiến thức chung**
 - [[Cẩm nang Leader|Cẩm nang kiến thức cho Leader – SPHEREx Sky Viewer 🕵🏻‍♂️]]
-- [[Hợp đồng chung & API|Hop-dong-chung]]
+- [[Hợp đồng chung & API|The API contract]]
 - [[Nguồn tham khảo|References]]
 
 ---
