@@ -12,12 +12,12 @@
 ---
 
 **👥 Theo vai trò**
-- [[🛰️ Khôi – Dữ liệu IRSA|The domain knowledge for each role!]]
-- [[🖼️ Hữu Hoàng – Xử lý ảnh|The domain knowledge for each role!]]
-- [[🔭 Nguyên – Khoa học|The domain knowledge for each role!]]
-- [[⚙️ Đông – Backend API|The domain knowledge for each role!]]
-- [[🧪 Duy Hoàng – Frontend A|The domain knowledge for each role!]]
-- [[🎨 Thạch – Frontend B & UI/UX|The domain knowledge for each role!]]
+- [[🛰️ Khôi – Dữ liệu IRSA|The domain knowledge for each role! 🍥]]
+- [[🖼️ Hữu Hoàng – Xử lý ảnh|The domain knowledge for each role! 🍥]]
+- [[🔭 Nguyên – Khoa học|The domain knowledge for each role! 🍥]]
+- [[⚙️ Đông – Backend API|The domain knowledge for each role! 🍥]]
+- [[🧪 Duy Hoàng – Frontend A|The domain knowledge for each role! 🍥]]
+- [[🎨 Thạch – Frontend B & UI/UX|The domain knowledge for each role! 🍥]]
 
 ---
 
