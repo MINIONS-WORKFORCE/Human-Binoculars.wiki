@@ -9,6 +9,7 @@
 - [[Hợp đồng chung & API|The API contract]]
 - [[Nguồn tham khảo|References]]
 - [[System Requirement|System Requirement Specific Of The SphereX website]]
+- [[Nội dung báo cáo hỗ trợ CI|Nội dung báo cáo làm CI]]
 
 ---
 
