@@ -1,6 +1,7 @@
 # 📜 Hợp đồng chung & API
 
-> **Phiên bản:** `0.1` (bản nháp) · **Chủ sở hữu:** Đông · **Hạn chốt:** 13/11
+> **Phiên bản:** `0.1` · **Chốt cho MVP fixture ngày 13/11/2026** · **Chủ sở hữu:** Đông
+> Bản chốt đối chiếu với [OpenAPI của commit `e8a3251` trên main](https://github.com/MINIONS-WORKFORCE/Human-Binoculars/blob/e8a32516e18e2e8508146f7ad4118d2d15024661/shared/api-contract/openapi.yaml). Backend đang dùng `app.main:app`. Phạm vi đã chốt là giao diện E1–E7. Kết quả nghiệm thu trên FITS thật được theo dõi trong [QA matrix](https://github.com/MINIONS-WORKFORCE/Human-Binoculars/blob/integration/mvp-12-11/docs/QA-matrix.md).
 > Trang này là **luật chung** giữa các bên. Bên làm ra dữ liệu phải trả **đúng** hình dạng ở đây, bên nhận chỉ cần viết code theo đúng trang này. Dữ liệu thật chưa có thì cả hai bên làm trên **file mẫu** trong `api_samples/`.
 > **Không ai tự đổi trang này.** Muốn đổi, xem mục [Cách thay đổi hợp đồng](#9-cách-thay-đổi-hợp-đồng).
 
@@ -65,7 +66,7 @@ cy = (y + 0.5) * scale;
 | Tiền tố | `/api` |
 | Định dạng | JSON UTF-8, trừ các route `.png` |
 | Phiên bản | Mọi response JSON có trường `"api_version": "0.1"` |
-| Chế độ | Biến môi trường `DATA_MODE=live` hoặc `fixture`. Lúc demo luôn chạy được ở chế độ `fixture` |
+| Chế độ | Dùng `DATA_MODE=fixture` khi chạy MVP. E3 dùng FITS có sẵn hoặc mẫu tổng hợp dự phòng. Cấu hình `DATA_MODE=live` hiện trả `500 INTERNAL` vì bộ nối IRSA của API 0.1 chưa được tích hợp. |
 | Tài liệu tự sinh | `/docs` (Swagger) và `/openapi.json`. Frontend sinh kiểu TypeScript từ `/openapi.json` |
 | CORS | Cho phép domain frontend và `localhost:5173` |
 | Cache ảnh | Route PNG trả header `Cache-Control: public, max-age=86400` |
@@ -87,11 +88,11 @@ cy = (y + 0.5) * scale;
 |---|---|---|
 | 400 | `BAD_COORDS` | RA nằm ngoài [0, 360), Dec nằm ngoài [−90, 90], hoặc không đọc được |
 | 400 | `BAD_PARAM` | Tham số khác sai, ví dụ `detector=7` hoặc `size=5` |
-| 404 | `UNKNOWN_TARGET` | `/api/resolve` không tìm thấy tên sao |
-| 404 | `NO_FRAMES` | Không có ảnh SPHEREx nào phủ vùng trời đó |
+| 404 | `UNKNOWN_TARGET` | E2 không tìm thấy tên hoặc query gửi `target_key` ngoài danh mục |
+| 404 | `NO_FRAMES` | Các FITS cục bộ đã chọn không phủ lưới vùng trời yêu cầu |
 | 404 | `FRAME_NOT_FOUND` | `id` khung không tồn tại |
-| 502 | `UPSTREAM_ERROR` | IRSA hoặc Gaia trả lỗi |
-| 504 | `UPSTREAM_TIMEOUT` | IRSA trả lời quá 120 giây |
+| 502 | `UPSTREAM_ERROR` | Dành cho lỗi IRSA hoặc Gaia khi tích hợp live |
+| 504 | `UPSTREAM_TIMEOUT` | Dành cho timeout upstream khi tích hợp live |
 | 500 | `INTERNAL` | Lỗi khác. Phải có log ở backend |
 
 Frontend **chỉ đọc `code`** để chọn thông báo cho người dùng, không dựa vào nội dung `message`.
@@ -129,8 +130,8 @@ Không có tham số.
 }
 ```
 
-- `status` nhận `"ok"` hoặc `"degraded"`. Trả `"degraded"` khi không gọi được IRSA mà vẫn phục vụ được từ cache.
-- `irsa_reachable` là `true`/`false` ở chế độ `live`, và `null` ở chế độ `fixture`.
+- MVP trả `status: "ok"`, `mode: "fixture"` và `irsa_reachable: null`. `null` nghĩa là backend chưa kiểm tra kết nối IRSA. `fixture_targets` là danh sách mục tiêu hỗ trợ và không xác nhận các FITS tương ứng đã được cài.
+- Schema dành `status: "degraded"` và `irsa_reachable: true/false` cho luồng kiểm tra kết nối ở chế độ live.
 
 ---
 
@@ -157,7 +158,7 @@ Không có tham số.
 }
 ```
 
-- Tên sao được tra trong **bảng targets của Khôi trước**, sau đó mới tra SIMBAD. Lý do: `SkyCoord.from_name` không trả chuyển động riêng.
+- Tra tên và bí danh của năm mục tiêu trong danh mục cục bộ `shared/targets.json`. Tên ngoài danh mục trả `404 UNKNOWN_TARGET`. Schema dành `source: "simbad"` cho lần tích hợp tra cứu trực tuyến sau.
 - `kind` nhận một trong ba giá trị: `"high_pm"` (vật thể di chuyển), `"variable"` (vật thể biến quang), `"other"`.
 - `source` nhận `"targets_table"` hoặc `"simbad"`.
 - Các trường `pmra`, `pmdec`, `parallax_mas` được phép là `null` nếu không có dữ liệu.
@@ -208,10 +209,11 @@ Không có tham số.
 - **Tâm lưới** (`center_ra`, `center_dec`) đặt tại vị trí của sao **ở thời điểm giữa chuỗi khung**, không đặt ở toạ độ danh lục. Barnard's Star dịch khoảng 97″ từ 2016 đến 2025, tức khoảng 16 pixel, nên đặt tâm theo toạ độ 2016 thì sao rơi ra mép ảnh.
 - `predicted_px` tính theo quy ước ở mục 3. Không có `target_key` thì trả `null`.
 - `bad_pixel_frac` là tỉ lệ pixel bị đánh dấu xấu trong FLAGS. Frontend có thể làm mờ khung có giá trị trên 0,2.
-- Danh sách `warnings` có thể rỗng. Các giá trị được phép: `SATURATION_POSSIBLE`, `FEW_FRAMES` (dưới 3 khung), `TRUNCATED` (bị cắt bớt theo `max_frames`), `MIXED_WAVELENGTH`.
-- Danh sách rỗng **không phải lỗi** khi vùng trời có ảnh nhưng bị lọc hết. Khi đó trả `frames: []` kèm `warnings: ["FEW_FRAMES"]`. Lỗi 404 `NO_FRAMES` chỉ dùng khi hoàn toàn không có ảnh nào.
+- Danh sách `warnings` có thể rỗng. Mã hợp lệ gồm `SATURATION_POSSIBLE`, `FEW_FRAMES` (dưới 3 khung), `TRUNCATED` (bị cắt bớt theo `max_frames`), `MIXED_WAVELENGTH` và `TARGET_OUTSIDE_COVERAGE` (bỏ qua quan sát vì vị trí dự đoán của mục tiêu nằm ngoài vùng phủ của cutout).
+- Khi có ảnh phủ lưới nhưng bộ lọc loại hết, E3 trả `200` với `frames: []` và `FEW_FRAMES`. Khi FITS đã chọn không phủ lưới, E3 trả `404 NO_FRAMES`.
+- Nếu không tìm thấy FITS cục bộ cho truy vấn, E3 dùng PNG mẫu tổng hợp dự phòng. Triển khai hiện tại dùng tiền tố `observed-` cho khung dựng từ FITS và `fixture-` cho PNG mẫu. Frontend dùng URL trả về trong phản hồi để tải ảnh.
 
-> ⚠️ **Định dạng `id`** đang tạm lấy theo phần `[ObsID]D[det]` trong tên file `level2_…`. Khôi xác nhận lại trên dữ liệu thật. Frontend coi `id` là chuỗi **mờ**: không tự tách hay đoán nội dung bên trong.
+> **Định dạng `id`:** frontend xem ID như một chuỗi định danh và dùng nguyên giá trị. Tiền tố trên mô tả bản triển khai hiện tại. Hợp đồng cho phép backend đổi cách tạo ID.
 > ⚠️ **Bước sóng khác nhau giữa các khung.** Do bộ lọc LVF, mỗi khung có `wavelength_um` riêng, kể cả khi cùng detector. Viewer **phải hiển thị** bước sóng của từng khung.
 
 ---
@@ -222,11 +224,13 @@ Không có tham số.
 - Ảnh khung là ảnh **xám 8-bit**, đã kéo sáng theo `norm` chung của chuỗi.
 - Ảnh hiệu dùng thang **đối xứng quanh 0**: pixel xám 128 nghĩa là không thay đổi.
 - Frontend tự phóng to và đặt `image-rendering: pixelated` để không làm nhoè pixel.
-- PNG được tính sẵn khi gọi E3 rồi lưu cache. Route PNG chỉ đọc cache, **không tính lại**. Gọi PNG khi chưa gọi E3 thì trả 404 `FRAME_NOT_FOUND`.
+- PNG được tính khi gọi E3 và lưu vào cache trong bộ nhớ. E4/E5 trả `404 FRAME_NOT_FOUND` nếu ID chưa được tạo hoặc đã mất khỏi cache. Gọi lại E3 để nhận URL của các PNG hiện có.
 
 ---
 
 ### E6. `GET /api/photometry`
+
+MVP trả số liệu **mẫu tổng hợp** cho `target_key=rdra`. Các mục tiêu khác trả `points: []`. `aperture_arcsec` là bán kính khẩu độ theo hợp đồng và hiện được kiểm tra đầu vào. E6 chưa gọi hàm đo sáng trên FITS.
 
 | Tham số | Kiểu | Bắt buộc | Mặc định |
 |---|---|---|---|
@@ -270,6 +274,8 @@ Không có tham số.
 
 ### E7. `GET /api/astrometry`
 
+MVP trả điểm đo **mẫu tổng hợp** cho `target_key=barnard` ở D6. Với mục tiêu khác, phản hồi có thể cung cấp chuyển động riêng từ danh mục cùng danh sách điểm đo rỗng. E7 chưa gọi hàm đo vị trí trên FITS.
+
 Tham số giống E6: `ra`, `dec`, `target_key`, `detector`.
 
 ```json
@@ -299,9 +305,9 @@ Tham số giống E6: `ra`, `dec`, `target_key`, `detector`.
 
 ---
 
-## 6. Hàm Python mà Đông sẽ gọi
+## 6. Hàm Python bàn giao giữa các mảng
 
-Đông chỉ gọi đúng các hàm dưới đây. Bên trong viết thế nào là việc của người làm lõi, miễn đầu vào và đầu ra đúng kiểu.
+Các chữ ký dưới đây mô tả luồng bàn giao. MVP đã nối phần tìm FITS và dựng PNG vào E3–E5. Phần đo khoa học dành cho lần tích hợp tiếp theo.
 
 ```python
 # Khôi – data.py
@@ -347,12 +353,13 @@ api_samples/             # JSON mẫu đúng hợp đồng, dùng cho MSW và ch
 
 - Mọi file trong `api_samples/` **phải** đi qua bước kiểm tra schema trong CI, để file mẫu không lệch khỏi hợp đồng.
 - Duy Hoàng dùng MSW trả về các file này, nhờ đó frontend chạy được khi chưa có backend.
+- Với backend hiện tại, đặt `DATA_DIR=data` và dùng `data/fixtures/manifest.json` hoặc pack cũ `data/fixture_pack_v1`. Xem [hướng dẫn backend](https://github.com/MINIONS-WORKFORCE/Human-Binoculars/blob/e8a32516e18e2e8508146f7ad4118d2d15024661/members/dong/README.md) để chuẩn bị FITS và thử Barnard.
 
 ---
 
 ## 8. Tiêu chí nghiệm thu hợp đồng
 
-Hợp đồng chỉ được coi là "xong" khi qua đủ 6 bước sau:
+Bản chốt xác định giao diện để frontend và backend làm việc cùng nhau. Dùng checklist dưới đây để ghi kết quả kiểm tra trên bản ghép và dữ liệu được chọn cho buổi demo:
 
 - [ ] `/openapi.json` sinh ra từ Pydantic model chứa đủ 7 endpoint ở mục 5.
 - [ ] Mỗi file trong `api_samples/` qua được kiểm tra schema.
@@ -376,6 +383,7 @@ Hợp đồng chỉ được coi là "xong" khi qua đủ 6 bước sau:
 | Phiên bản | Ngày | Thay đổi | Người duyệt |
 |---|---|---|---|
 | 0.1 | 09/11 | Bản nháp đầu tiên | Đông |
+| 0.1 | 13/11/2026 | Chốt phạm vi fixture theo `main@e8a3251`, ghi nhận `TARGET_OUTSIDE_COVERAGE` và nguồn dữ liệu của E1–E7 | Đông |
 
 ---
 
